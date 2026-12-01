@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-3">
+        <div class="sidebar animate-fade">
+            <h6 class="text-uppercase text-secondary fw-bold small mb-4 px-3">Student Menu</h6>
+            <a href="{{ url_for('student_dashboard') }}">
+                <i class="bi bi-grid-1x2-fill"></i> Overview
+            </a>
+            <a href="{{ url_for('student_view_drives') }}">
+                <i class="bi bi-briefcase"></i> Explore Jobs
+            </a>
+            <a href="{{ url_for('student_bookmarks') }}">
+                <i class="bi bi-bookmark-star"></i> Saved Drives
+            </a>
+            <a href="{{ url_for('student_profile') }}" class="active">
+                <i class="bi bi-person-circle"></i> My Profile
+            </a>
+        </div>
+    </div>
+
+    <div class="col-lg-9 animate-up">
+        <header class="mb-4">
+            <h2 class="fw-bold mb-1">Profile</h2>
+            <p class="text-secondary mb-0">Keep your details updated to improve your hiring chances</p>
+        </header>
+        
+        <div class="card border-0 shadow-lg">
+            <div class="card-body p-4 p-md-5">
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">Name</label>
+                            <input type="text" name="full_name" class="form-control" value="{{ student.full_name if student else '' }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">Academic Email</label>
+                            <input type="email" name="email" class="form-control" value="{{ student.email if student else '' }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">Contact Number</label>
+                            <input type="text" name="phone" class="form-control" value="{{ student.phone if student else '' }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">CGPA</label>
+                            <input type="number" step="0.01" name="cgpa" class="form-control" value="{{ student.cgpa if student else '' }}" required>
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label fw-semibold small">Department /Branch</label>
+                            <select name="branch" class="form-select" required>
+                                <option value="" {{ 'selected' if not student }}>Select Branch</option>
+                                <option value="CSE" {{ 'selected' if student and student.branch == 'CSE' }}>Computer Science (CSE)</option>
+                                <option value="IT" {{ 'selected' if student and student.branch == 'IT' }}>Information Technology (IT)</option>
+                                <option value="ECE" {{ 'selected' if student and student.branch == 'ECE' }}>Electronics & Comm (ECE)</option>
+                                <option value="Mechanical" {{ 'selected' if student and student.branch == 'Mechanical' }}>Mechanical Engineering</option>
+                                <option value="Civil" {{ 'selected' if student and student.branch == 'Civil' }}>Civil Engineering</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold small">Technical Skills</label>
+                            <textarea name="skills" class="form-control" rows="3" placeholder="List your key skills separated by commas...">{{ student.skills if student else '' }}</textarea>
+                        </div>
+                        
+                        <div class="col-12">
+                            <label class="form-label fw-semibold small">Resume</label>
+                            {% if student and student.resume_path %}
+                                <div class="bg-light rounded-4 p-3 d-flex justify-content-between align-items-center mb-3 border">
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-file-earmark-pdf-fill text-danger fs-3 me-3"></i>
+                                        <div>
+                                            <div class="fw-bold small text-dark">Resume</div>
+                                            <div class="small text-secondary">{{ student.resume_path }}</div>
+                                        </div>
+                                    </div>
+                                    <a href="{{ url_for('fetch_user_document', doc_name=student.resume_path) }}" class="btn btn-sm btn-primary fw-bold px-3">
+                                        <i class="bi bi-download me-1"></i> Download
+                                    </a>
+                                </div>
+                            {% endif %}
+                            <div class="input-group">
+                                <input type="file" name="resume" class="form-control">
+                                <span class="input-group-text bg-white small text-secondary">upload</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid mt-5 pt-3 border-top">
+                        <button type="submit" class="btn btn-primary btn-lg fw-bold">Update My Profile</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

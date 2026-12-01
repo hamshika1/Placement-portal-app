@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-3">
+        <div class="sidebar animate-fade">
+            <h6 class="text-uppercase text-secondary fw-bold small mb-4 px-3">Menu</h6>
+            <a href="{{ url_for('company_dashboard') }}">
+                <i class="bi bi-speedometer2"></i> Dashboard
+            </a>
+            <a href="{{ url_for('create_drive') }}" class="active">
+                <i class="bi bi-plus-circle"></i> Create Drive
+            </a>
+            <a href="{{ url_for('company_profile') }}">
+                <i class="bi bi-person-gear"></i> Profile
+            </a>
+        </div>
+    </div>
+    <div class="col-lg-9 animate-up">
+        <div class="card p-4 shadow-lg border-0">
+            <h2 class="fw-bold mb-4 text-gradient">Create Placement Drive</h2>
+            <form method="POST">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Job Role</label>
+                        <input type="text" name="job_role" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Experience Required</label>
+                        <input type="text" name="experience" class="form-control" placeholder="ex: 0-2 years">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Salary Range</label>
+                        <input type="text" name="salary" class="form-control" placeholder="ex: 10 - 15 LPA">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Location</label>
+                        <input type="text" name="location" class="form-control" required>
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label fw-semibold">Deadline</label>
+                        <input type="date" name="deadline" class="form-control" required>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">Job Description</label>
+                        <textarea name="description" class="form-control" rows="6" required></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 mt-4 py-2 fw-bold">Post Job Drive</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-3">
+        <div class="sidebar animate-fade">
+            <h6 class="text-uppercase text-secondary fw-bold small mb-4 px-3">Student Menu</h6>
+            <a href="{{ url_for('student_dashboard') }}" class="active">
+                <i class="bi bi-grid-1x2-fill"></i> Overview
+            </a>
+            <a href="{{ url_for('student_view_drives') }}">
+                <i class="bi bi-briefcase"></i> Explore Jobs
+            </a>
+            <a href="{{ url_for('student_bookmarks') }}">
+                <i class="bi bi-bookmark-star"></i> Saved Drives
+            </a>
+            <a href="{{ url_for('student_profile') }}">
+                <i class="bi bi-person-circle"></i> My Profile
+            </a>
+        </div>
+    </div>
+
+    <div class="col-lg-9 animate-up">
+        <!-- Hero Welcome Card -->
+        <div class="card border-0 shadow-lg mb-5 animate-up" style="background: linear-gradient(135deg, var(--primary), var(--info)); color: white;">
+            <div class="card-body p-4 p-md-5">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h2 class="fw-bold mb-2">Welcome back, {{ student.full_name }}!</h2>
+                        <p class="opacity-75 mb-0">You've engaged with <strong>{{ applications|length }}</strong> career opportunities</p>
+                    </div>
+                    <div class="col-md-4 text-md-end mt-4 mt-md-0">
+                        <a href="{{ url_for('student_view_drives') }}" class="btn btn-white text-primary fw-bold px-4 py-2">
+                            Explore New Drives
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <header class="mb-4">
+            <h4 class="fw-bold mb-1">Your Applications</h4>
+            <p class="text-secondary small">Track the status of your current job applications</p>
+        </header>
+
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body p-3">
+                <form action="{{ url_for('student_dashboard') }}" method="GET" class="row g-2 align-items-center">
+                    <div class="col-md-10">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-secondary"></i></span>
+                            <input type="text" name="search" class="form-control border-start-0" placeholder="Search applied roles or companies..." value="{{ search or '' }}">
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary w-100 fw-bold">Search</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm overflow-hidden">
+            <div class="table-responsive">
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th class="ps-4">Position / Company</th>
+                            <th>Applied On</th>
+                            <th class="text-end pe-4">Current Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for app in applications %}
+                        <tr>
+                            <td class="ps-4">
+                                <div class="fw-bold text-dark">{{ app.job_role }}</div>
+                                <div class="small text-primary fw-medium">{{ app.company_name }}</div>
+                            </td>
+                            <td>
+                                <div class="small text-secondary fw-medium">
+                                    <i class="bi bi-calendar-check me-1"></i> {{ (app.applied_at|string)[:10] if app.applied_at else 'N/A' }}
+                                </div>
+                            </td>
+                            <td class="text-end pe-4">
+                                <span class="badge {{ 'bg-success' if app.status == 'selected' else 'bg-info' if app.status == 'shortlisted' else 'bg-danger' if app.status == 'rejected' else 'bg-warning text-dark' }} bg-opacity-10 {{ 'text-success' if app.status == 'selected' else 'text-info' if app.status == 'shortlisted' else 'text-danger' if app.status == 'rejected' else 'text-warning' }} rounded-pill px-3">
+                                    {{ app.status|capitalize }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% if not applications %}
+            <div class="p-5 text-center bg-white">
+                <div class="icon-box bg-light text-secondary mx-auto mb-4" style="width: 80px; height: 80px;">
+                    <i class="bi bi-send-x fs-1"></i>
+                </div>
+                <h4 class="fw-bold text-secondary">No applications yet</h4>
+                <p class="text-muted">Start applying to companies to see them listed here.</p>
+                <a href="{{ url_for('student_view_drives') }}" class="btn btn-primary mt-3 px-4">Find Jobs</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn-white { background: white; border: none; transition: var(--transition); }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+</style>
+{% endblock %}

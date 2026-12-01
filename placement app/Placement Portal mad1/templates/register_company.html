@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center py-5">
+    <div class="col-lg-8 animate-up">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Company Registration</h2>
+            <p class="text-secondary">Register</p>
+        </div>
+        <div class="card border-0 shadow-lg p-4">
+            <div class="card-body">
+                <form method="POST">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">Username</label>
+                            <input type="text" name="username" class="form-control" required placeholder="username">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">Password</label>
+                            <input type="password" name="password" class="form-control" required placeholder="••••••••">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">Company Name</label>
+                            <input type="text" name="company_name" class="form-control" required placeholder="company name">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">Email</label>
+                            <input type="email" name="email" class="form-control" required placeholder="company@gmail.com">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">Phone Number</label>
+                            <input type="text" name="phone" class="form-control" placeholder="+91 XXXXXXXXXX">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">Website</label>
+                            <input type="url" name="website" class="form-control" placeholder="https://www.company.com">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold small">Location</label>
+                            <input type="text" name="location" class="form-control" required placeholder="location">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold small">Company Description</label>
+                            <textarea name="description" class="form-control" rows="4" required placeholder="Tell us about your company"></textarea>
+                        </div>
+                    </div>
+                    <div class="d-grid mt-5">
+                        <button type="submit" class="btn btn-success btn-lg">Register</button>
+                    </div>
+                </form>
+                <div class="mt-4 text-center pt-3 border-top">
+                    <p class="text-secondary small">Already a partner? <a href="{{ url_for('company_login') }}" class="text-success fw-bold text-decoration-none">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

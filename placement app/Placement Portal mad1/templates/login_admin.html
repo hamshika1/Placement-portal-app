@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center min-vh-75 py-5">
+    <div class="col-md-5 animate-up">
+        <div class="text-center mb-4">
+            <div class="mb-3">
+                <i class="bi bi-shield-fill-check text-danger display-4"></i>
+            </div>
+            <h2 class="fw-bold">admin login</h2>
+            <p class="text-secondary small text-uppercase fw-bold">enter admin details</p>
+        </div>
+        <div class="card border-0 shadow-lg p-4 login-card-admin">
+            <div class="card-body">
+                <form action="{{ url_for('admin_login') }}" method="POST">
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Admin username</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0"><i class="bi bi-person-lock text-danger"></i></span>
+                            <input type="text" name="u_name" class="form-control border-start-0" required placeholder="username">
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">password</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0"><i class="bi bi-key-fill text-danger"></i></span>
+                            <input type="password" name="u_pass" class="form-control border-start-0" required placeholder="••••••••">
+                        </div>
+                    </div>
+                    <div class="d-grid mt-5">
+                        <button type="submit" class="btn btn-danger btn-lg shadow">login</button>
+                    </div>
+                </form>
+                
+                <div class="mt-4 text-center">
+                    <a href="{{ url_for('home_landing') }}" class="text-secondary small text-decoration-none">
+                        <i class="bi bi-arrow-left me-1"></i> back to home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .login-card-admin { border-top: 4px solid var(--danger) !important; background-color: #fffafb; }
+</style>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-3">
+        <div class="sidebar animate-fade">
+            <h6 class="text-uppercase text-secondary fw-bold small mb-4 px-3">Student Menu</h6>
+            <a href="{{ url_for('student_dashboard') }}">
+                <i class="bi bi-grid-1x2-fill"></i> Overview
+            </a>
+            <a href="{{ url_for('student_view_drives') }}">
+                <i class="bi bi-briefcase"></i> Explore Jobs
+            </a>
+            <a href="{{ url_for('student_bookmarks') }}" class="active">
+                <i class="bi bi-bookmark-star"></i> Saved Drives
+            </a>
+            <a href="{{ url_for('student_profile') }}">
+                <i class="bi bi-person-circle"></i> My Profile
+            </a>
+        </div>
+    </div>
+
+    <div class="col-lg-9 animate-up">
+        <header class="mb-4">
+            <h2 class="fw-bold mb-1">Your Saved Opportunities</h2>
+            <p class="text-secondary mb-0">Keep track of the drives you are interested in</p>
+        </header>
+        
+        <div class="row g-4">
+            {% for drive in bookmarks %}
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm hover-card animate-up h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="bg-warning bg-opacity-10 rounded p-2 text-warning">
+                                <i class="bi bi-bookmark-star-fill fs-4"></i>
+                            </div>
+                            <a href="{{ url_for('toggle_bookmark', drive_id=drive.id) }}" class="btn btn-sm btn-link text-danger text-decoration-none fw-bold">
+                                <i class="bi bi-trash3 me-1"></i> Remove
+                            </a>
+                        </div>
+                        <h5 class="fw-bold text-dark mb-1">{{ drive.job_role }}</h5>
+                        <div class="text-primary fw-bold small mb-3">{{ drive.company_name }}</div>
+                        
+                        <div class="mb-4">
+                            <div class="small text-secondary mb-1"><i class="bi bi-geo-alt me-1"></i> {{ drive.location }}</div>
+                            <div class="small text-secondary mb-1"><i class="bi bi-cash me-1 text-success"></i> {{ drive.salary_range }}</div>
+                            <div class="small text-danger"><i class="bi bi-calendar-x me-1"></i> Deadline: {{ drive.deadline }}</div>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <a href="{{ url_for('student_view_drives', search=drive.job_role) }}" class="btn btn-outline-primary fw-bold py-2">
+                                View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            
+            {% if not bookmarks %}
+            <div class="col-12 text-center py-5">
+                <div class="icon-box bg-light text-secondary mx-auto mb-4" style="width: 80px; height: 80px;">
+                    <i class="bi bi-bookmark-x fs-1"></i>
+                </div>
+                <h4 class="fw-bold text-secondary">No saved drives</h4>
+                <p class="text-muted">Explore jobs</p>
+                <a href="{{ url_for('student_view_drives') }}" class="btn btn-primary mt-3 px-4">Find Jobs</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+    .hover-card:hover { border-top: 5px solid var(--warning) !important; }
+</style>
+{% endblock %}

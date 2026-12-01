@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row align-items-center py-5">
+    <div class="col-lg-6 animate-up">
+        <h1 class="display-3 fw-bold mb-4">Elevate Your <span class="text-gradient">Career</span></h1>
+        <p class="lead text-secondary mb-5">Connect with top companies, manage placements, and launch your professional journey with PlacementPortal.</p>
+        <div class="d-flex flex-wrap gap-3">
+            <a href="{{ url_for('student_login') }}" class="btn btn-primary btn-lg px-5 shadow-sm">Student login</a>
+            <a href="{{ url_for('company_login') }}" class="btn btn-success btn-lg px-5 shadow-sm">Company login</a>
+            <a href="{{ url_for('admin_login') }}" class="btn btn-danger btn-lg px-5 shadow-sm">Admin login</a>
+        </div>
+    </div>
+    <div class="col-lg-6 mt-5 mt-lg-0">
+        <img src="https://img.freepik.com/free-vector/recruitment-concept-illustration_114360-192.jpg" class="img-fluid rounded-4 shadow-sm" alt="Hero">
+    </div>
+</div>
+
+<div class="row mt-5 pt-5 text-center">
+    <div class="col-md-4 mb-4">
+        <div class="card p-4 h-100 shadow-sm border-0">
+            <i class="bi bi-mortarboard display-4 text-primary mb-3"></i>
+            <h4 class="fw-bold">For Students</h4>
+            <p class="text-secondary">Discover the best job opportunities, track your applications, and build your profile to stand out to recruiters.</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card p-4 h-100 shadow-sm border-0">
+            <i class="bi bi-building display-4 text-success mb-3"></i>
+            <h4 class="fw-bold">For Companies</h4>
+            <p class="text-secondary">Hire the brightest minds, post your requirements, and manage your placement drives on our unified platform.</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card p-4 h-100 shadow-sm border-0">
+            <i class="bi bi-shield-lock display-4 text-danger mb-3"></i>
+            <h4 class="fw-bold">For Admin</h4>
+            <p class="text-secondary">Control and moderate the platform, approve company registrations, and manage placement drives with ease.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

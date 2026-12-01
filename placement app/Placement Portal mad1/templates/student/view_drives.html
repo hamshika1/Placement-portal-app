@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-3">
+        <div class="sidebar animate-fade">
+            <h6 class="text-uppercase text-secondary fw-bold small mb-4 px-3">Student Menu</h6>
+            <a href="{{ url_for('student_dashboard') }}">
+                <i class="bi bi-grid-1x2-fill"></i> Overview
+            </a>
+            <a href="{{ url_for('student_view_drives') }}" class="active">
+                <i class="bi bi-briefcase"></i> Explore Jobs
+            </a>
+            <a href="{{ url_for('student_bookmarks') }}">
+                <i class="bi bi-bookmark-star"></i> Saved Drives
+            </a>
+            <a href="{{ url_for('student_profile') }}">
+                <i class="bi bi-person-circle"></i> My Profile
+            </a>
+
+            <hr class="my-4 mx-3 opacity-10">
+            
+            <form action="{{ url_for('student_view_drives') }}" method="GET" class="px-3">
+                <h6 class="text-uppercase text-secondary fw-bold small mb-3">Filters</h6>
+                <div class="mb-3">
+                    <label class="form-label small fw-bold">Search</label>
+                    <input type="text" name="search" class="form-control form-control-sm" placeholder="Role or Company..." value="{{ request.args.get('search', '') }}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-bold">Location</label>
+                    <input type="text" name="location" class="form-control form-control-sm" placeholder="City..." value="{{ request.args.get('location', '') }}">
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm w-100 fw-bold">Apply Filters</button>
+                <a href="{{ url_for('student_view_drives') }}" class="btn btn-link btn-sm w-100 text-secondary text-decoration-none mt-1">Clear All</a>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-9 animate-up">
+        <header class="mb-4">
+            <h2 class="fw-bold mb-1">Available Opportunities</h2>
+            <p class="text-secondary mb-0">Discover and apply to the latest placement drives</p>
+        </header>
+        
+        <div class="row g-4">
+            {% for drive in drives %}
+            <div class="col-12">
+                <div class="card border-0 shadow-sm hover-card animate-up h-100">
+                    <div class="card-body p-4">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="bg-primary bg-opacity-10 rounded p-3 me-3">
+                                        <i class="bi bi-building text-primary fs-4"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="fw-bold text-dark mb-0">{{ drive.job_role }}</h4>
+                                        <div class="text-primary fw-bold">{{ drive.company_name }}</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-wrap gap-3 mb-0">
+                                    <span class="small text-secondary"><i class="bi bi-geo-alt me-1"></i> {{ drive.location }}</span>
+                                    <span class="small text-secondary"><i class="bi bi-cash me-1 text-success"></i> {{ drive.salary_range }}</span>
+                                    <span class="small text-secondary"><i class="bi bi-briefcase me-1 text-warning"></i> {{ drive.experience_required }}</span>
+                                    <span class="small text-danger"><i class="bi bi-calendar-x me-1"></i> Deadline: {{ drive.deadline }}</span>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-md-end mt-4 mt-md-0 border-start-md">
+                                <div class="d-flex flex-md-column gap-2 justify-content-end">
+                                    {% if drive.has_applied %}
+                                        <button class="btn btn-success fw-bold px-4" disabled>
+                                            <i class="bi bi-check-circle me-2"></i> Applied
+                                        </button>
+                                    {% else %}
+                                        <a href="{{ url_for('apply_drive', drive_id=drive.id) }}" class="btn btn-primary fw-bold px-4">
+                                            Apply Now
+                                        </a>
+                                    {% endif %}
+                                    
+                                    <a href="{{ url_for('toggle_bookmark', drive_id=drive.id) }}" class="btn {{ 'btn-warning' if drive.is_bookmarked else 'btn-outline-warning' }} fw-bold px-4">
+                                        <i class="bi {{ 'bi-bookmark-star-fill' if drive.is_bookmarked else 'bi-bookmark-star' }} me-2"></i> 
+                                        {{ 'Saved' if drive.is_bookmarked else 'Save for later' }}
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            
+            {% if not drives %}
+            <div class="col-12 text-center py-5">
+                <div class="icon-box bg-light text-secondary mx-auto mb-4" style="width: 80px; height: 80px;">
+                    <i class="bi bi-search fs-1"></i>
+                </div>
+                <h4 class="fw-bold">No drives found</h4>
+                <p class="text-secondary">try to adjust filters</p>
+                <a href="{{ url_for('student_view_drives') }}" class="btn btn-primary mt-2">View All Drives</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+    .hover-card:hover { border-left: 5px solid var(--primary) !important; }
+    @media (min-width: 768px) { .border-start-md { border-left: 1px solid var(--border) !important; } }
+</style>
+{% endblock %}

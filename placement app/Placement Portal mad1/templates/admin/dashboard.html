@@ -1,0 +1,270 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-3">
+        <div class="sidebar animate-fade">
+            <h6 class="text-uppercase text-secondary fw-bold small mb-4 px-3">Main Menu</h6>
+            <a href="{{ url_for('admin_dashboard') }}" class="active">
+                <i class="bi bi-grid-1x2-fill"></i> Overview
+            </a>
+            <a href="{{ url_for('admin_companies') }}">
+                <i class="bi bi-building"></i> Companies
+            </a>
+            <a href="{{ url_for('admin_students') }}">
+                <i class="bi bi-people"></i> Students
+            </a>
+            <a href="{{ url_for('admin_drives') }}">
+                <i class="bi bi-megaphone"></i> Job Drives
+            </a>
+            <hr class="my-4 mx-3 opacity-10">
+            <h6 class="text-uppercase text-secondary fw-bold small mb-3 px-3">Actions</h6>
+            <a href="{{ url_for('admin_create_user') }}">
+                <i class="bi bi-person-plus"></i> Create User
+            </a>
+        </div>
+    </div>
+
+    <div class="col-lg-9 animate-up">
+        <header class="mb-5 d-flex justify-content-between align-items-end">
+            <div>
+                <h2 class="fw-bold mb-1">Admin dashboard</h2>
+                <p class="text-secondary mb-0">overview of placement portal</p>
+            </div>
+        </header>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-3">
+                <div class="stat-card bg-white shadow-sm border-0">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>                            <p class="text-secondary small fw-bold text-uppercase mb-1">Students</p>
+                            <h3 class="fw-bold mb-0">{{ stats.total_students }}</h3>
+                        </div>
+                        <div class="bg-primary bg-opacity-10 p-2 rounded-3 text-primary">
+                            <i class="bi bi-people fs-4"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3 small text-success">
+                        <i class="bi bi-arrow-up"></i> 12% increase
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card bg-white shadow-sm border-0">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-secondary small fw-bold text-uppercase mb-1">Companies</p>
+                            <h3 class="fw-bold mb-0">{{ stats.total_companies }}</h3>
+                        </div>
+                        <div class="bg-success bg-opacity-10 p-2 rounded-3 text-success">
+                            <i class="bi bi-building fs-4"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3 small text-success">
+                        <i class="bi bi-arrow-up"></i> 5% growth
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card bg-white shadow-sm border-0">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-secondary small fw-bold text-uppercase mb-1">Drives</p>
+                            <h3 class="fw-bold mb-0">{{ stats.active_drives }}</h3>
+                        </div>
+                        <div class="bg-warning bg-opacity-10 p-2 rounded-3 text-warning">
+                            <i class="bi bi-megaphone fs-4"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3 small text-warning">
+                        <i class="bi bi-dash"></i> Steady
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card bg-white shadow-sm border-0">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-secondary small fw-bold text-uppercase mb-1">Applications</p>
+                            <h3 class="fw-bold mb-0">{{ stats.total_apps }}</h3>
+                        </div>
+                        <div class="bg-danger bg-opacity-10 p-2 rounded-3 text-danger">
+                            <i class="bi bi-file-earmark-text fs-4"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3 small text-success">
+                        <i class="bi bi-arrow-up"></i> 24% boost
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="row g-4">
+            <div class="col-md-7">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span class="fw-bold text-dark">Applications</span>
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-light border-0" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></button>
+                            <ul class="dropdown-menu border-0 shadow-lg">
+                                <li><a class="dropdown-item py-2" href="#">Export PDF</a></li>
+                                <li><a class="dropdown-item py-2" href="#">Share</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card-body p-4">
+                        <canvas id="appsPerDriveChart" height="250"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header fw-bold text-dark">Status</div>
+                    <div class="card-body p-4 d-flex align-items-center justify-content-center">
+                        <canvas id="statusDistChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-2">
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header fw-bold text-dark">Top Hiring Partners</div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead>
+                                    <tr>
+                                        <th class="ps-4">Company</th>
+                                        <th class="text-end pe-4">Selections</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for company in top_hiring %}
+                                    <tr>
+                                        <td class="ps-4">
+                                            <div class="d-flex align-items-center">
+                                                <div class="bg-light rounded p-2 me-3">
+                                                    <i class="bi bi-building text-secondary"></i>
+                                                </div>
+                                                <span class="fw-semibold">{{ company.company_name }}</span>
+                                            </div>
+                                        </td>
+                                        <td class="text-end pe-4">
+                                            <span class="badge bg-success bg-opacity-10 text-success rounded-pill px-3">{{ company.success_count }}</span>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header fw-bold text-dark">Drives by Company</div>
+                    <div class="card-body p-4">
+                        <canvas id="drivesPerCompanyChart" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script id="apps-per-drive-data" type="application/json">{{ apps_per_drive|tojson }}</script>
+<script id="status-dist-data" type="application/json">{{ status_dist|tojson }}</script>
+<script id="drives-per-company-data" type="application/json">{{ drives_per_company|tojson }}</script>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    (function() {
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.color = '#64748b';
+
+        // Helper to read JSON data
+        const getJson = (id) => JSON.parse(document.getElementById(id).textContent);
+
+        const appsPerDriveData = getJson('apps-per-drive-data');
+        const statusDistData = getJson('status-dist-data');
+        const drivesPerCompanyData = getJson('drives-per-company-data');
+
+        // Bar Chart Config
+        const barOptions = {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true, grid: { borderDash: [5, 5] } },
+                x: { grid: { display: false } }
+            }
+        };
+
+        // Applications per Drive
+        new Chart(document.getElementById('appsPerDriveChart'), {
+            type: 'bar',
+            data: {
+                labels: appsPerDriveData.map(d => d.job_role),
+                datasets: [{
+                    label: 'Applications',
+                    data: appsPerDriveData.map(d => d.app_count),
+                    backgroundColor: '#4f46e5',
+                    borderRadius: 8
+                }]
+            },
+            options: barOptions
+        });
+
+        // Status Distribution
+        new Chart(document.getElementById('statusDistChart'), {
+            type: 'doughnut',
+            data: {
+                labels: statusDistData.map(d => d.status.charAt(0).toUpperCase() + d.status.slice(1)),
+                datasets: [{
+                    label: 'Status Count',
+                    data: statusDistData.map(d => d.status_count),
+                    backgroundColor: ['#f59e0b', '#0ea5e9', '#10b981', '#ef4444'],
+                    borderWidth: 0,
+                    cutout: '70%'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'bottom', labels: { usePointStyle: true, padding: 20 } },
+                    tooltip: { callbacks: { label: (context) => ` ${context.label}: ${context.raw} applications` } }
+                }
+            }
+        });
+
+
+        new Chart(document.getElementById('drivesPerCompanyChart'), {
+            type: 'bar',
+            data: {
+                labels: drivesPerCompanyData.map(d => d.company_name),
+                datasets: [{
+                    label: 'Drives',
+                    data: drivesPerCompanyData.map(d => d.drive_count),
+                    backgroundColor: '#10b981',
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { beginAtZero: true, grid: { borderDash: [5, 5] }, ticks: { stepSize: 1 } },
+                    y: { grid: { display: false } }
+                }
+            }
+        });
+    })();
+</script>
+{% endblock %}

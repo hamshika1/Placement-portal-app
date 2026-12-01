@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center min-vh-75 py-5">
+    <div class="col-md-5 animate-up">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">Student login</h2>
+            <p class="text-secondary">Sign in</p>
+        </div>
+        <div class="card border-0 shadow-lg p-4 login-card-student">
+            <div class="card-body">
+                <form action="{{ url_for('student_login') }}" method="POST">
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Student ID</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0"><i class="bi bi-person-badge text-primary"></i></span>
+                            <input type="text" name="u_name" class="form-control border-start-0" required placeholder="username">
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0"><i class="bi bi-shield-lock-fill text-primary"></i></span>
+                            <input type="password" name="u_pass" class="form-control border-start-0" required placeholder="••••••••">
+                        </div>
+                    </div>
+                    <div class="d-grid mt-5">
+                        <button type="submit" class="btn btn-primary btn-lg shadow">Login</button>
+                    </div>
+                </form>
+                
+                <div class="mt-5 text-center pt-3 border-top">
+                    <p class="text-secondary small mb-0">Don't have a profile yet?</p>
+                    <a href="{{ url_for('register_student') }}" class="text-primary fw-bold text-decoration-none small">register</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .login-card-student { border-top: 4px solid var(--primary) !important; }
+</style>
+{% endblock %}
